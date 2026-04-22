@@ -1,0 +1,121 @@
+/* Сброс браузерных стилей по умолчанию */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+  background: #f7f7f7;
+  line-height: 1.6;
+}
+
+/* ── Шапка ────────────────────────────────────────────────────────────────── */
+
+header {
+  background: #2c3e50;
+  padding: 14px 24px;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 15px;
+}
+
+nav a:hover {
+  color: white;
+}
+
+/* Класс .active выделяет текущую страницу в меню */
+nav a.active {
+  color: white;
+  font-weight: bold;
+  border-bottom: 2px solid #4a90e2;
+  padding-bottom: 2px;
+}
+
+/* ── Основное содержимое ──────────────────────────────────────────────────── */
+
+main {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* id — уникальный элемент, хэш в селекторе */
+#page-title {
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: #2c3e50;
+}
+
+/* ── Карточки ─────────────────────────────────────────────────────────────── */
+
+/* Базовый стиль для всех элементов с классом .card */
+.card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+/* Модификатор: .card.featured — карточка с обоими классами */
+.card.featured {
+  border-color: #4a90e2;
+  border-left: 4px solid #4a90e2;
+  background: #f0f6ff;
+}
+
+.card__title {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.card__text {
+  color: #666;
+  margin-bottom: 16px;
+}
+
+/* ── Кнопки ──────────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #4a90e2;
+  border-radius: 4px;
+  color: #4a90e2;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: #4a90e2;
+  color: white;
+}
+
+/* Модификатор кнопки — .btn.btn--primary */
+.btn--primary {
+  background: #4a90e2;
+  color: white;
+}
+
+.btn--primary:hover {
+  background: #357abd;
+}
+
+/* ── Подвал ───────────────────────────────────────────────────────────────── */
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 40px;
+  border-top: 1px solid #ddd;
+}

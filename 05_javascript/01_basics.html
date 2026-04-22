@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Основы JS</title>
+</head>
+<body>
+  <h1>Основы JavaScript — открой консоль (F12)</h1>
+
+  <script>
+    // ── Переменные ──────────────────────────────────────────────────────────
+    let count = 0;        // изменяемая
+    const PI = 3.14;      // неизменяемая
+    // var — устаревший способ, не использовать
+
+    // ── Типы данных ──────────────────────────────────────────────────────────
+    let num   = 42;
+    let str   = "Привет";
+    let bool  = true;
+    let arr   = [1, 2, 3];
+    let obj   = { lang: "JS", year: 1995 };
+    let empty = null;       // намеренное отсутствие значения
+    let undef;              // переменная объявлена, но не инициализирована
+
+    console.log(typeof num, typeof str, typeof bool, typeof arr, typeof obj);
+    // number string boolean object object
+
+    // ── Строки ───────────────────────────────────────────────────────────────
+    let name = "Python";
+    console.log(`Язык: ${name}, версия: ${3 + 0.12}`);  // шаблонная строка
+    console.log(name.toUpperCase(), name.length, name.includes("Py"));
+
+    // ── Функции ──────────────────────────────────────────────────────────────
+    function greet(name) {
+      return `Привет, ${name}!`;
+    }
+
+    // Стрелочная функция — краткий синтаксис, удобна для коллбэков
+    const double = (x) => x * 2;
+    const add    = (a, b) => a + b;
+
+    console.log(greet("Мир"));
+    console.log(double(5), add(3, 4));
+
+    // ── Массивы ──────────────────────────────────────────────────────────────
+    let nums = [1, 2, 3, 4, 5];
+
+    nums.push(6);                           // добавить в конец
+    console.log(nums.map(x => x * 2));      // [2, 4, 6, 8, 10, 12]
+    console.log(nums.filter(x => x > 3));   // [4, 5, 6]
+    console.log(nums.find(x => x > 3));     // 4 (первый подходящий)
+    console.log(nums.reduce((acc, x) => acc + x, 0)); // 21 (сумма)
+
+    // ── Объекты ──────────────────────────────────────────────────────────────
+    let user = { name: "Иван", age: 30, city: "Москва" };
+
+    console.log(user.name, user["age"]);    // доступ двумя способами
+    user.email = "ivan@example.com";        // добавить поле
+    console.log(Object.keys(user));         // ['name', 'age', 'city', 'email']
+
+    // Деструктуризация (как распаковка в Python)
+    const { name: userName, age } = user;
+    console.log(userName, age);
+  </script>
+</body>
+</html>

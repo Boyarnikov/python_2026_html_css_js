@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Основы форм</title>
+</head>
+<body>
+
+  <!--
+    action — URL, куда отправляются данные
+    method — GET (данные в URL) или POST (данные в теле запроса)
+  -->
+  <form action="/submit" method="POST">
+
+    <h3>Текстовые поля</h3>
+    <input type="text"     name="username" placeholder="Имя пользователя"><br><br>
+    <input type="email"    name="email"    placeholder="Email"><br><br>
+    <input type="password" name="password" placeholder="Пароль"><br><br>
+    <input type="number"   name="age"      placeholder="Возраст" min="0" max="120"><br><br>
+    <input type="tel"      name="phone"    placeholder="+7 (___) ___-__-__"><br><br>
+    <input type="url"      name="website"  placeholder="https://example.com"><br><br>
+
+    <h3>Выбор из вариантов</h3>
+    <select name="language">
+      <option value="">-- Выберите язык --</option>
+      <option value="python">Python</option>
+      <option value="js">JavaScript</option>
+      <option value="go">Go</option>
+    </select><br><br>
+
+    <h3>Чекбоксы — множественный выбор</h3>
+    <label><input type="checkbox" name="skills" value="html"> HTML</label>
+    <label><input type="checkbox" name="skills" value="css"> CSS</label>
+    <label><input type="checkbox" name="skills" value="js" checked> JS</label><br><br>
+
+    <h3>Радио — один из вариантов</h3>
+    <!-- Одно name объединяет радио-кнопки в группу -->
+    <label><input type="radio" name="level" value="junior"> Junior</label>
+    <label><input type="radio" name="level" value="middle" checked> Middle</label>
+    <label><input type="radio" name="level" value="senior"> Senior</label><br><br>
+
+    <h3>Многострочный текст</h3>
+    <textarea name="bio" rows="4" cols="40" placeholder="Расскажите о себе"></textarea><br><br>
+
+    <!-- Скрытое поле — передаёт данные без показа пользователю -->
+    <input type="hidden" name="source" value="registration_page">
+
+    <br>
+    <button type="submit">Отправить</button>
+    <button type="reset">Сбросить</button>
+  </form>
+
+</body>
+</html>

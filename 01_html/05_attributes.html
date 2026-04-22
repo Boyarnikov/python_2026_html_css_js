@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Атрибуты HTML</title>
+</head>
+<body>
+
+  <h2>Атрибуты</h2>
+  <!--
+    Атрибуты задают дополнительные параметры элемента.
+    Пишутся в открывающем теге: <тег атрибут="значение">
+  -->
+
+  <!-- href — адрес ссылки; target — где открыть -->
+  <a href="https://python.org" target="_blank" title="Открыть сайт Python">Python.org</a>
+
+  <!-- src — путь к файлу; alt — текст если картинка не загрузилась; width/height — размер -->
+  <img src="https://picsum.photos/120/80" alt="Случайное фото" width="120" height="80">
+
+  <!-- Булевы атрибуты — само присутствие включает признак, значение не нужно -->
+  <input type="text"     placeholder="Обычное поле"><br>
+  <input type="text"     placeholder="Недоступное поле" disabled><br>
+  <input type="checkbox" checked> Уже отмечен<br>
+  <input type="text"     required placeholder="Обязательное поле"><br>
+
+  <!-- data-* — пользовательские атрибуты для хранения данных, не влияют на вид -->
+  <button data-user-id="42" data-action="delete">Удалить</button>
+  <!-- Читаются в JS: button.dataset.userId, button.dataset.action -->
+
+  <hr>
+  <h2>id — уникальный идентификатор</h2>
+  <!--
+    id должен быть уникальным на всей странице — один элемент на id.
+    Используется:
+      - в CSS:  #my-title { color: red; }
+      - в JS:   document.getElementById("my-title")
+      - в URL:  href="#my-title" — скролл к элементу
+  -->
+  <h3 id="my-title">Заголовок с id="my-title"</h3>
+  <a href="#my-title">Перейти к заголовку (якорная ссылка)</a>
+
+  <hr>
+  <h2>class — класс для стилизации</h2>
+  <!--
+    class может повторяться на любом количестве элементов.
+    Один элемент может иметь несколько классов через пробел.
+    Используется:
+      - в CSS:  .card { ... }  .card.featured { ... }
+      - в JS:   element.classList.add("active")
+  -->
+
+  <!-- Один класс -->
+  <p class="note">Это абзац с классом note</p>
+
+  <!-- Несколько классов: базовый + модификатор -->
+  <div class="card">Обычная карточка</div>
+  <div class="card featured">Карточка с двумя классами: card + featured</div>
+
+  <!-- Разные теги с одним классом — стиль применяется к обоим -->
+  <p   class="highlight">Абзац с классом highlight</p>
+  <span class="highlight">Span с тем же классом highlight</span>
+
+  <hr>
+  <h2>id vs class — когда что использовать</h2>
+  <!--
+    id    → уникальный элемент: шапка, подвал, конкретная секция, якорь
+    class → группа похожих элементов: кнопки, карточки, сообщения об ошибках
+  -->
+  <div id="sidebar">
+    <div class="widget">Виджет 1</div>
+    <div class="widget">Виджет 2</div>
+    <div class="widget active">Виджет 3 (активный)</div>
+  </div>
+
+</body>
+</html>

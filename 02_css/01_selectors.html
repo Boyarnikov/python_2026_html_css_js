@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Селекторы CSS</title>
+  <style>
+    /* Тег — применяется ко всем элементам этого типа */
+    p {
+      color: #444;
+    }
+
+    /* Класс — применяется к элементам с class="highlight" */
+    .highlight {
+      background-color: #fff3cd;
+      padding: 4px 8px;
+    }
+
+    /* ID — уникальный элемент на странице */
+    #main-title {
+      font-size: 28px;
+      color: #2c3e50;
+    }
+
+    /* Вложенность — только p внутри .card */
+    .card p {
+      color: #1a73e8;
+    }
+
+    /* Несколько селекторов через запятую */
+    h2, h3 {
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* Псевдоклассы — состояния элемента */
+    a:hover  { text-decoration: underline; color: red; }
+    a:visited { color: purple; }
+
+    /* :first-child, :last-child — позиция среди соседних элементов */
+    li:first-child { font-weight: bold; }
+    li:last-child  { color: gray; }
+
+    /* Атрибутный селектор */
+    input[type="text"] { border: 2px solid blue; }
+  </style>
+</head>
+<body>
+
+  <h1 id="main-title">Специфичность: id > class > tag</h1>
+
+  <p>Обычный абзац (стилизован через тег).</p>
+  <p class="highlight">Абзац с классом highlight.</p>
+
+  <div class="card">
+    <p>Абзац внутри .card — синий цвет от вложенного селектора.</p>
+  </div>
+
+  <h2>Список с псевдоклассами</h2>
+  <ul>
+    <li>Первый (жирный)</li>
+    <li>Второй</li>
+    <li>Третий (серый)</li>
+  </ul>
+
+  <p><a href="#">Ссылка (наведи мышь)</a></p>
+
+  <input type="text" placeholder="Текстовое поле (синяя рамка)">
+  <input type="email" placeholder="Email (без стиля)">
+
+</body>
+</html>

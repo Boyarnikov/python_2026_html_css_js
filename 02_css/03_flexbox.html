@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    h3   { margin: 20px 0 6px; }
+
+    .container {
+      display: flex;      /* включает flex-раскладку для прямых потомков */
+      gap: 8px;           /* отступ между элементами */
+      border: 1px dashed #aaa;
+      padding: 8px;
+      background: #f9f9f9;
+    }
+
+    .item {
+      background: steelblue;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 4px;
+    }
+
+    /* Выравнивание по главной оси (горизонталь по умолчанию) */
+    .jc-center  { justify-content: center; }
+    .jc-end     { justify-content: flex-end; }
+    .jc-between { justify-content: space-between; }
+    .jc-around  { justify-content: space-around; }
+
+    /* Выравнивание по поперечной оси (вертикаль) */
+    .tall { height: 100px; align-items: center; }
+    .ai-start   { align-items: flex-start; }
+    .ai-stretch { align-items: stretch; }   /* значение по умолчанию */
+
+    /* Направление */
+    .col { flex-direction: column; }
+
+    /* Перенос элементов на новую строку */
+    .wrap { flex-wrap: wrap; max-width: 340px; }
+    .wrap .item { flex: 1 1 120px; }  /* grow shrink basis */
+  </style>
+</head>
+<body>
+
+  <h3>По умолчанию (flex-start)</h3>
+  <div class="container">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>justify-content: center</h3>
+  <div class="container jc-center">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>justify-content: space-between</h3>
+  <div class="container jc-between">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>align-items: center (нужна высота у контейнера)</h3>
+  <div class="container tall ai-start">
+    <div class="item">A</div>
+    <div class="item" style="height:60px">B (высокий)</div>
+    <div class="item">C</div>
+  </div>
+
+  <h3>flex-direction: column</h3>
+  <div class="container col" style="width: fit-content">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>flex-wrap — адаптивная сетка</h3>
+  <div class="container wrap">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div>
+    <div class="item">4</div><div class="item">5</div><div class="item">6</div>
+  </div>
+
+</body>
+</html>

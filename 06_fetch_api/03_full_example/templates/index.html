@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Комментарии</title>
+  <style>
+    body     { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    .comment { background: #f5f5f5; padding: 12px 16px; margin: 8px 0; border-radius: 6px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .author  { font-weight: bold; font-size: 13px; color: #555; margin-bottom: 4px; }
+    .text    { font-size: 15px; }
+    .delete  { background: none; border: none; color: #aaa; cursor: pointer; font-size: 18px; line-height: 1; }
+    .delete:hover { color: tomato; }
+    .error   { color: red; font-size: 13px; margin-top: 4px; min-height: 18px; }
+    input, textarea { width: 100%; padding: 9px 12px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; margin-bottom: 8px; }
+    textarea { resize: vertical; }
+    button[type="submit"] { padding: 10px 24px; background: #4a90e2; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    button[type="submit"]:hover { background: #357abd; }
+    #empty   { color: #aaa; text-align: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Комментарии</h1>
+
+  <form id="comment-form">
+    <input type="text" name="author" placeholder="Ваше имя (необязательно)">
+    <textarea name="text" rows="3" placeholder="Текст комментария..." required></textarea>
+    <div class="error" id="form-error"></div>
+    <button type="submit">Отправить</button>
+  </form>
+
+  <div id="comments-list" style="margin-top: 24px"></div>
+
+  <script>
+    async function loadComments() {
+      const res      = await fetch("/api/comments");
+      const comments = await res.json();
+      const list     = document.getElementById("comments-list");
+
+      if (comments.length === 0) {
+        list.innerHTML = '<p id="empty">Комментариев пока нет. Будь первым!</p>';
+        return;
+      }
+
+      // Строим HTML из данных — без перезагрузки страницы
+      list.innerHTML = comments.map(c => `
+        <div class="comment" data-id="${c.id}">
+          <div>
+            <div class="author">${escapeHtml(c.author)}</div>
+            <div class="text">${escapeHtml(c.text)}</div>
+          </div>
+          <button class="delete" title="Удалить" onclick="deleteComment(${c.id})">×</button>
+        </div>
+      `).join("");
+    }
+
+    async function deleteComment(id) {
+      const res = await fetch(`/api/comments/${id}`, { method: "DELETE" });
+      if (res.ok) loadComments();
+    }
+
+    document.getElementById("comment-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form  = e.target;
+      const error = document.getElementById("form-error");
+      error.textContent = "";
+
+      const res = await fetch("/api/comments", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({
+          author: form.elements["author"].value,
+          text:   form.elements["text"].value,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        error.textContent = data.error;
+        return;
+      }
+
+      form.reset();
+      await loadComments();
+    });
+
+    // Экранирование HTML — защита от XSS при вставке пользовательского текста
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    loadComments();
+  </script>
+</body>
+</html>

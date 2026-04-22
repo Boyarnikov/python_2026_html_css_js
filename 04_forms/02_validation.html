@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Браузерная валидация</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 40px auto; }
+    .field { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 4px; font-weight: bold; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    .hint { font-size: 12px; color: #888; margin-top: 3px; }
+    button { padding: 10px 24px; margin-top: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h2>Браузерная валидация HTML5</h2>
+  <!--
+    Браузер проверяет поля до отправки.
+    Серверная валидация обязательна — клиентскую можно обойти (curl, Postman и т.д.)
+  -->
+  <form action="/register" method="POST">
+
+    <div class="field">
+      <!-- required — поле не может быть пустым -->
+      <!-- minlength/maxlength — ограничение длины строки -->
+      <label>Имя пользователя</label>
+      <input type="text" name="username" required minlength="3" maxlength="20"
+             placeholder="3–20 символов">
+    </div>
+
+    <div class="field">
+      <!-- type="email" проверяет наличие @ и домена -->
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="user@example.com">
+    </div>
+
+    <div class="field">
+      <!-- pattern — регулярное выражение; title — текст подсказки при ошибке -->
+      <label>Телефон</label>
+      <input type="text" name="phone" pattern="\+7\d{10}"
+             placeholder="+7XXXXXXXXXX"
+             title="Формат: +7 и 10 цифр">
+      <div class="hint">Необязательное поле. Формат: +7XXXXXXXXXX</div>
+    </div>
+
+    <div class="field">
+      <!-- min/max для числовых полей -->
+      <label>Возраст</label>
+      <input type="number" name="age" required min="18" max="120" placeholder="18–120">
+    </div>
+
+    <div class="field">
+      <label>Сайт</label>
+      <!-- type="url" проверяет формат URL -->
+      <input type="url" name="website" placeholder="https://example.com">
+      <div class="hint">Необязательно. Должен начинаться с https://</div>
+    </div>
+
+    <div class="field">
+      <label>
+        <!-- required на checkbox — пользователь обязан поставить галочку -->
+        <input type="checkbox" name="agree" required>
+        Я согласен с условиями использования
+      </label>
+    </div>
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+</body>
+</html>

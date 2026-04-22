@@ -1,0 +1,13 @@
+{% macro input_field(label, name, type="text") %}
+  <div>
+    <label>{{ label }}</label>
+    <input type="{{ type }}" name="{{ name }}">
+  </div>
+{% endmacro %}
+
+<form>
+  {% for field in fields %}
+    {{ input_field(field.label, field.name, field.type) }}
+  {% endfor %}
+  <button type="submit">Отправить</button>
+</form>

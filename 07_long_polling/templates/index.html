@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Прогресс задачи</title>
+  <style>
+    body    { font-family: sans-serif; max-width: 400px; margin: 80px auto; text-align: center; }
+    button  { padding: 12px 28px; font-size: 15px; cursor: pointer; }
+    #status { margin-top: 24px; font-size: 16px; color: #555; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Генерация отчёта</h1>
+  <button id="btn">Запустить</button>
+  <p id="status"></p>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", async () => {
+      document.getElementById("btn").disabled = true;
+      document.getElementById("status").textContent = "Запуск...";
+
+      await fetch("/api/start", { method: "POST" });
+
+      // Цикл: запрашиваем следующее обновление сразу после получения текущего
+      let step = 0;
+      while (true) {
+        const res  = await fetch(`/api/poll?step=${step}`);
+        const data = await res.json();
+        step = data.step;
+        document.getElementById("status").textContent = data.message;
+        if (data.done) break;
+      }
+
+      document.getElementById("btn").disabled = false;
+    });
+  </script>
+</body>
+</html>

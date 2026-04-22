@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Работа с DOM</title>
+  <style>
+    .highlight { background: #fff3cd; padding: 4px; }
+    .red       { color: red; }
+    body       { font-family: sans-serif; padding: 20px; }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">Исходный заголовок</h1>
+  <p class="text">Первый абзац</p>
+  <p class="text">Второй абзац</p>
+  <ul id="list"></ul>
+  <div id="box" style="width:100px; height:100px; background:lightblue; margin-top:10px;"></div>
+
+  <script>
+    // ── Поиск элементов ───────────────────────────────────────────────────────
+    const title    = document.getElementById("title");
+    const firstP   = document.querySelector(".text");        // первый совпадающий
+    const allP     = document.querySelectorAll(".text");     // NodeList (все совпадающие)
+
+    // ── Изменение содержимого ─────────────────────────────────────────────────
+    title.textContent = "Заголовок изменён через JS";        // только текст, безопасно
+    firstP.innerHTML  = "Абзац с <strong>жирным</strong>";   // вставляет HTML
+
+    // Перебор всех найденных элементов
+    allP.forEach((p, i) => p.textContent = `Абзац ${i + 1} (изменён)`);
+
+    // ── Стили ────────────────────────────────────────────────────────────────
+    const box = document.getElementById("box");
+    box.style.backgroundColor = "salmon";
+    box.style.borderRadius    = "8px";
+    box.style.transform       = "rotate(5deg)";
+
+    // ── Классы ───────────────────────────────────────────────────────────────
+    firstP.classList.add("highlight");          // добавить класс
+    firstP.classList.remove("highlight");       // убрать
+    firstP.classList.toggle("highlight");       // добавить если нет, убрать если есть
+    console.log(firstP.classList.contains("highlight")); // проверить
+
+    // ── Создание элементов ───────────────────────────────────────────────────
+    const ul = document.getElementById("list");
+    ["HTML", "CSS", "JavaScript"].forEach(text => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+
+    // Добавить элемент в начало списка
+    const first = document.createElement("li");
+    first.textContent = "Веб-разработка (начало)";
+    first.classList.add("red");
+    ul.prepend(first);
+
+    // ── Атрибуты ─────────────────────────────────────────────────────────────
+    console.log(title.getAttribute("id"));         // "title"
+    title.setAttribute("data-version", "2");       // data-атрибуты для хранения данных в HTML
+    console.log(title.dataset.version);            // "2"
+
+    // ── Удаление элемента ────────────────────────────────────────────────────
+    // element.remove()
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Блочная модель</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+
+    /*
+      Каждый элемент — прямоугольник из четырёх слоёв:
+      content → padding → border → margin
+    */
+    .box {
+      width: 200px;
+      height: 80px;
+      padding: 20px;           /* внутренний отступ — раздвигает содержимое от рамки */
+      border: 3px solid steelblue;
+      margin: 20px;            /* внешний отступ — расстояние от других элементов */
+      background-color: #d6eaf8;
+    }
+
+    /*
+      По умолчанию (content-box) width — только содержимое.
+      border-box удобнее: width включает padding и border.
+    */
+    .box-border {
+      box-sizing: border-box;
+      width: 200px;
+      padding: 20px;
+      border: 3px solid tomato;
+      background-color: #fde8e8;
+    }
+
+    /* display: block — занимает всю ширину строки */
+    .d-block {
+      display: block;
+      background: #d5f5e3;
+      padding: 6px;
+      margin: 4px 0;
+    }
+
+    /* display: inline — размер по содержимому, нельзя задать width/height */
+    .d-inline {
+      display: inline;
+      background: #fef9e7;
+      padding: 4px;
+    }
+
+    /* display: inline-block — в строку, но поддерживает width/height */
+    .d-inblock {
+      display: inline-block;
+      width: 100px;
+      background: #e8daef;
+      padding: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>content-box (по умолчанию)</h2>
+  <div class="box">
+    width=200 + padding=40 + border=6 = итого 246px
+  </div>
+
+  <h2>border-box</h2>
+  <div class="box-border">
+    Итоговая ширина ровно 200px
+  </div>
+
+  <h2>display</h2>
+  <div class="d-block">block: занимает всю строку</div>
+  <div class="d-block">block: следующий блок</div>
+
+  <span class="d-inline">inline</span>
+  <span class="d-inline">inline</span>
+  <span class="d-inline">inline — идут в строку</span>
+
+  <div style="margin-top: 10px">
+    <span class="d-inblock">inline-block</span>
+    <span class="d-inblock">inline-block</span>
+    <span class="d-inblock">с width</span>
+  </div>
+
+</body>
+</html>

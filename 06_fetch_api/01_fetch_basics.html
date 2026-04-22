@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch API</title>
+  <style>
+    body   { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+    pre    { background: #f4f4f4; padding: 16px; overflow-x: auto; border-radius: 4px; font-size: 13px; }
+    button { padding: 9px 18px; margin: 4px; cursor: pointer; }
+    #error { color: red; }
+  </style>
+</head>
+<body>
+
+  <h1>Fetch API</h1>
+  <button id="btn-promise">GET через .then()</button>
+  <button id="btn-async">GET через async/await</button>
+  <button id="btn-post">POST с JSON</button>
+  <button id="btn-error">Симуляция ошибки 404</button>
+
+  <p id="error"></p>
+  <pre id="output">Нажми кнопку...</pre>
+
+  <script>
+    const output = document.getElementById("output");
+    const error  = document.getElementById("error");
+
+    // Публичный тестовый API
+    const BASE = "https://jsonplaceholder.typicode.com";
+
+    function showResult(data) {
+      error.textContent  = "";
+      output.textContent = JSON.stringify(data, null, 2);
+    }
+
+    function showError(msg) {
+      error.textContent  = `Ошибка: ${msg}`;
+      output.textContent = "";
+    }
+
+    // ── Вариант 1: цепочка .then() ────────────────────────────────────────────
+    document.getElementById("btn-promise").addEventListener("click", () => {
+      fetch(`${BASE}/todos/1`)
+        .then(res  => res.json())
+        .then(data => showResult(data))
+        .catch(err => showError(err));
+    });
+
+    // ── Вариант 2: async/await — читается как синхронный код ──────────────────
+    document.getElementById("btn-async").addEventListener("click", async () => {
+      try {
+        const res = await fetch(`${BASE}/users/1`);
+
+        // fetch НЕ бросает исключение при 4xx/5xx — только при сетевой ошибке
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        showResult(data);
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    // ── POST с JSON-телом ─────────────────────────────────────────────────────
+    document.getElementById("btn-post").addEventListener("click", async () => {
+      try {
+        const res = await fetch(`${BASE}/posts`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: "Тест", body: "Содержимое", userId: 1 }),
+        });
+        const data = await res.json();
+        showResult(data);
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    // ── Обработка HTTP-ошибки ─────────────────────────────────────────────────
+    document.getElementById("btn-error").addEventListener("click", async () => {
+      const res = await fetch(`${BASE}/posts/99999`);
+      if (!res.ok) {
+        showError(`Сервер вернул ${res.status} ${res.statusText}`);
+      }
+    });
+  </script>
+</body>
+</html>

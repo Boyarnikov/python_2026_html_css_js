@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Изображения и медиа</title>
+</head>
+<body>
+
+  <h2>Изображения</h2>
+
+  <!-- alt обязателен: показывается если картинка не загрузилась и читается скринридерами -->
+  <img src="https://picsum.photos/300/200" alt="Случайное фото" width="300">
+
+  <!-- Относительный путь — если файл лежит рядом с HTML -->
+  <!-- <img src="photo.jpg" alt="Локальное фото"> -->
+
+  <!-- Изображение как ссылка -->
+  <a href="https://python.org" target="_blank">
+    <img src="https://picsum.photos/100/100" alt="Ссылка-картинка" width="100">
+  </a>
+
+  <h2>Видео</h2>
+
+  <!-- controls — показать стандартные элементы управления -->
+  <!-- autoplay + muted — автовоспроизведение (браузеры требуют muted) -->
+  <video width="400" controls>
+    <!-- Несколько source — браузер выберет поддерживаемый формат -->
+    <source src="video.mp4" type="video/mp4">
+    <source src="video.webm" type="video/webm">
+    Ваш браузер не поддерживает видео.
+  </video>
+
+  <h2>Встраиваемый контент (iframe)</h2>
+
+  <!-- iframe — встраивает внешнюю страницу (YouTube, карты и т.д.) -->
+  <iframe
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    title="YouTube видео"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+
+</body>
+</html>

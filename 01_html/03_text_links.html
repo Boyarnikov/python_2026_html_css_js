@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Текст, ссылки и списки</title>
+</head>
+<body>
+
+  <!-- Заголовки h1–h6: размер и вес уменьшаются -->
+  <h1>Заголовок 1</h1>
+  <h2>Заголовок 2</h2>
+  <h3>Заголовок 3</h3>
+
+  <!-- Форматирование текста -->
+  <p>
+    Обычный текст,
+    <strong>жирный (важное)</strong>,
+    <em>курсив (акцент)</em>,
+    <code>моноширинный для кода</code>,
+    <mark>выделенный</mark>.
+  </p>
+
+  <!-- Ненумерованный список -->
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+
+  <!-- Нумерованный список -->
+  <ol>
+    <li>Установить Python</li>
+    <li>Установить Flask</li>
+    <li>Запустить сервер</li>
+  </ol>
+
+  <!-- Ссылки -->
+  <p>
+    <!-- href — адрес, target="_blank" открывает в новой вкладке -->
+    <a href="https://python.org" target="_blank">Внешняя ссылка</a> |
+    <a href="/about">Внутренняя ссылка</a> |
+    <a href="#section2">Якорная ссылка на этой странице</a> |
+    <a href="mailto:user@example.com">Email</a>
+  </p>
+
+  <h2 id="section2">Таблицы</h2>
+
+  <!-- thead/tbody/tfoot делят таблицу на логические зоны -->
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Язык</th>
+        <th>Создан</th>
+        <th>Применение</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Python</td>
+        <td>1991</td>
+        <td>Бэкенд, данные, AI</td>
+      </tr>
+      <tr>
+        <td>JavaScript</td>
+        <td>1995</td>
+        <td>Фронтенд, Node.js</td>
+      </tr>
+      <tr>
+        <td>HTML</td>
+        <td>1993</td>
+        <td>Разметка страниц</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

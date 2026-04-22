@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>События</title>
+  <style>
+    body   { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+    button { padding: 8px 16px; margin: 4px; cursor: pointer; }
+    input  { padding: 8px; width: 200px; }
+    #log   { margin-top: 16px; padding: 12px; background: #f0f0f0; min-height: 48px; border-radius: 4px; font-size: 14px; }
+    #box   { width: 80px; height: 80px; background: steelblue; margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+  <h2>События</h2>
+
+  <button id="btn-click">Нажми меня</button>
+  <button id="btn-count">Счётчик: <span id="counter">0</span></button>
+  <div id="box"></div>
+
+  <input id="input" type="text" placeholder="Введи текст...">
+  <br><br>
+
+  <form id="form">
+    <input type="text" name="query" placeholder="Поисковый запрос">
+    <button type="submit">Найти</button>
+  </form>
+
+  <div id="log">Результат появится здесь</div>
+
+  <script>
+    const log = document.getElementById("log");
+
+    // ── click ────────────────────────────────────────────────────────────────
+    document.getElementById("btn-click").addEventListener("click", () => {
+      log.textContent = "Кнопка нажата!";
+    });
+
+    // ── Счётчик кликов ───────────────────────────────────────────────────────
+    let count = 0;
+    const counter = document.getElementById("counter");
+    document.getElementById("btn-count").addEventListener("click", () => {
+      count++;
+      counter.textContent = count;
+    });
+
+    // ── Мышь: mouseenter / mouseleave ────────────────────────────────────────
+    const box = document.getElementById("box");
+    box.addEventListener("mouseenter", () => box.style.background = "tomato");
+    box.addEventListener("mouseleave", () => box.style.background = "steelblue");
+
+    // ── input — срабатывает при каждом символе ───────────────────────────────
+    document.getElementById("input").addEventListener("input", (event) => {
+      log.textContent = `Введено: "${event.target.value}"`;
+    });
+
+    // ── keydown — отдельные клавиши ──────────────────────────────────────────
+    document.getElementById("input").addEventListener("keydown", (event) => {
+      if (event.key === "Escape") event.target.value = "";
+      if (event.key === "Enter")  log.textContent = `Enter нажат: "${event.target.value}"`;
+    });
+
+    // ── submit — перехват отправки формы ─────────────────────────────────────
+    document.getElementById("form").addEventListener("submit", (event) => {
+      // preventDefault отменяет стандартное поведение (перезагрузку страницы)
+      event.preventDefault();
+      const query = event.target.elements["query"].value.trim();
+      if (!query) {
+        log.textContent = "Запрос не может быть пустым";
+        return;
+      }
+      log.textContent = `Поиск: "${query}"`;
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
